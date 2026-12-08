@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kotlin CP notebook</title>
+<meta name="claude:search" content="Searchable reference for a Kotlin competitive programming library: contest template, tested data structures, graph, math, string and geometry algorithms, and Kotlin JVM tricks. Type in the search box to filter entries, expand code and copy snippets with their dependencies. Styled like a printed team notebook on grid paper, with a dark mode. Similar to KACTL.">
 <meta name="description" content="Searchable reference for a tested Kotlin competitive programming library: data structures, graphs, math, strings, geometry and Kotlin-specific tricks.">
 <style>
 :root {
@@ -185,7 +186,7 @@ const original = new Map();   // element -> original innerHTML (for highlight re
 const root = document.documentElement;
 function setTheme(t) { root.dataset.theme = t; document.getElementById('themeBtn').textContent = t === 'dark' ? 'Light' : 'Dark'; try { localStorage.setItem('kcp-theme', t); } catch (e) {} }
 let saved = null; try { saved = localStorage.getItem('kcp-theme'); } catch (e) {}
-setTheme(saved || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
+setTheme(saved || root.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
 document.getElementById('themeBtn').onclick = () => setTheme(root.dataset.theme === 'dark' ? 'light' : 'dark');
 
 // ---------- mobile menu
