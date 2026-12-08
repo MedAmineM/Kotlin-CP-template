@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kotlin CP notebook</title>
+<meta name="description" content="Searchable reference for a tested Kotlin competitive programming library: data structures, graphs, math, strings, geometry and Kotlin-specific tricks.">
+<style>
+:root {
+  --paper: #f3f6f4; --grid: rgba(27, 42, 58, .055); --ink: #1b2a3a; --muted: #5b6b7a; --rule: #cbd5dc;
+  --pen: #2350a8; --marker: #ffe55c; --marker-ink: #1b2a3a; --code-bg: #fbfcfb; --ok: #2e7d4f; --chip: #e4ebe8;
+  --serif: Charter, "Bitstream Charter", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: "JetBrains Mono", "SF Mono", ui-monospace, Menlo, Consolas, "Liberation Mono", monospace;
+  color-scheme: light;
+}
+[data-theme="dark"] {
+  --paper: #15212c; --grid: rgba(220, 230, 238, .045); --ink: #dce6ee; --muted: #8da0b0; --rule: #2c3c4a;
+  --pen: #8ab4ff; --marker: #e6c84a; --marker-ink: #15212c; --code-bg: #101a23; --ok: #6fcf97; --chip: #213140;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-padding-top: 88px; }
+body {
+  margin: 0; color: var(--ink); font: 16px/1.55 var(--sans);
+  background-color: var(--paper);
+  background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+a { color: var(--pen); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+:focus-visible { outline: 2px solid var(--pen); outline-offset: 2px; border-radius: 2px; }
+code { font: .88em var(--mono); background: var(--chip); padding: .08em .3em; border-radius: 3px; }
+
+.layout { display: grid; grid-template-columns: 290px minmax(0, 1fr); min-height: 100vh; }
+nav.side {
+  position: sticky; top: 0; height: 100vh; overflow-y: auto; padding: 28px 18px 40px 26px;
+  border-right: 1px solid var(--rule); background: color-mix(in srgb, var(--paper) 88%, transparent);
+}
+.brand { font: 600 1.45rem/1.1 var(--serif); letter-spacing: -.01em; margin: 0 0 4px; }
+.brand-sub { color: var(--muted); font-size: .86rem; margin: 0 0 22px; }
+nav.side ul { list-style: none; margin: 0; padding: 0; }
+.navcat { margin: 0 0 14px; }
+.navcat > a { font: 600 1rem var(--serif); color: var(--ink); text-decoration: none; }
+.navcat > span { color: var(--muted); font-size: .8rem; margin-left: 6px; }
+.navcat ul { margin-top: 4px; border-left: 1px solid var(--rule); }
+.navcat ul a { display: block; padding: 2px 0 2px 12px; color: var(--muted); text-decoration: none; font-size: .88rem; line-height: 1.35; }
+.navcat ul a:hover, .navcat ul a.here { color: var(--ink); box-shadow: inset 2px 0 0 var(--pen); }
+
+main { padding: 0 48px 120px; min-width: 0; }
+.searchbar {
+  position: sticky; top: 0; z-index: 5; padding: 18px 0 14px; margin-bottom: 10px;
+  background: linear-gradient(var(--paper) 78%, transparent);
+}
+.searchrow { display: flex; gap: 10px; align-items: center; max-width: 860px; }
+.search {
+  flex: 1; min-width: 0; font: 1.15rem var(--sans); color: var(--ink); background: var(--code-bg);
+  border: 1.5px solid var(--ink); border-radius: 6px; padding: 12px 14px 12px 42px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' fill='none' stroke='%235b6b7a' stroke-width='2'%3E%3Ccircle cx='7.5' cy='7.5' r='5.5'/%3E%3Cpath d='m12 12 4.5 4.5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: 14px center;
+}
+.search::placeholder { color: var(--muted); }
+.search:focus { outline: none; box-shadow: 4px 4px 0 var(--marker); }
+.iconbtn { font: .9rem var(--sans); color: var(--ink); background: transparent; border: 1px solid var(--rule); border-radius: 6px; padding: 11px 12px; cursor: pointer; }
+.iconbtn:hover { border-color: var(--ink); }
+#menuBtn { display: none; }
+.status { color: var(--muted); font-size: .88rem; margin: 8px 2px 0; min-height: 1.3em; max-width: 860px; }
+.status kbd { font: .8rem var(--mono); border: 1px solid var(--rule); border-bottom-width: 2px; border-radius: 4px; padding: 0 5px; background: var(--code-bg); }
+
+.intro { max-width: 760px; margin: 26px 0 40px; }
+.intro h1 { font: 600 clamp(2.2rem, 4.5vw, 3.3rem)/1.05 var(--serif); letter-spacing: -.02em; margin: 0 0 14px; }
+.intro p { margin: 0 0 10px; font-size: 1.05rem; color: var(--muted); max-width: 66ch; }
+.intro p strong { color: var(--ink); font-weight: 600; }
+
+.cat { max-width: 860px; }
+.cat-title { font: 600 1.9rem/1.2 var(--serif); margin: 54px 0 4px; padding-bottom: 8px; border-bottom: 2px solid var(--ink); }
+.entry { padding: 26px 0 24px; border-bottom: 1px solid var(--rule); }
+.entry header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; margin-bottom: 6px; }
+.entry h3 { font: 600 1.32rem/1.25 var(--serif); margin: 0; }
+.entry h3 a { color: var(--ink); text-decoration: none; }
+.entry h3 a:hover { text-decoration: underline; }
+.cx { margin: 0; color: var(--muted); font: italic .95rem var(--serif); }
+.desc, .req { margin: 6px 0 10px; max-width: 72ch; }
+.req { font-size: .92rem; color: var(--muted); }
+.req em { font-style: normal; }
+pre { margin: 0; overflow-x: auto; font: 13.5px/1.5 var(--mono); tab-size: 4; }
+.usage { background: var(--code-bg); border: 1px solid var(--rule); border-left: 3px solid var(--pen); border-radius: 4px; padding: 10px 14px; margin: 10px 0 12px; }
+.codebar { display: flex; flex-wrap: wrap; gap: 8px 10px; align-items: center; margin: 8px 0; font-size: .86rem; }
+.copy { font: 600 .86rem var(--sans); color: var(--paper); background: var(--ink); border: 1px solid var(--ink); border-radius: 5px; padding: 6px 12px; cursor: pointer; }
+.copy.deps { background: transparent; color: var(--ink); }
+.copy:hover { box-shadow: 3px 3px 0 var(--marker); }
+.copy.done { background: var(--ok); border-color: var(--ok); color: #fff; }
+.src { color: var(--muted); }
+.tested { color: var(--ok); margin-left: auto; }
+.tested::before { content: "✓ "; }
+details.code { border: 1px solid var(--rule); border-radius: 4px; background: var(--code-bg); }
+details.code summary { cursor: pointer; padding: 7px 12px; color: var(--muted); font-size: .88rem; user-select: none; }
+details.code summary span { margin-left: 6px; opacity: .8; }
+details.code[open] summary { border-bottom: 1px solid var(--rule); }
+details.code pre { padding: 12px 14px; max-height: 70vh; overflow: auto; }
+.tags { margin: 12px 0 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.tags span { font-size: .78rem; color: var(--muted); background: var(--chip); border-radius: 3px; padding: 1px 7px; }
+
+.prose { max-width: 72ch; }
+.prose p, .prose li { margin: 8px 0; }
+.prose ul, .prose ol { padding-left: 1.3em; }
+.prose table { border-collapse: collapse; margin: 12px 0; font-size: .92rem; width: 100%; }
+.prose th, .prose td { text-align: left; border-bottom: 1px solid var(--rule); padding: 6px 10px 6px 0; vertical-align: top; }
+.prose th { font-weight: 600; border-bottom: 1.5px solid var(--ink); }
+.prose .hl { background: var(--code-bg); border: 1px solid var(--rule); border-radius: 4px; padding: 10px 14px; margin: 10px 0; overflow-x: auto; }
+.prose .hl pre { font: 13.5px/1.5 var(--mono); }
+.prose code { white-space: nowrap; }
+.prose pre code { background: none; padding: 0; white-space: pre; }
+
+mark {
+  color: var(--marker-ink); background: transparent; padding: 0 .12em; margin: 0 -.12em; border-radius: 2px;
+  background-image: linear-gradient(100deg, transparent .1em, var(--marker) .15em, var(--marker) calc(100% - .2em), transparent calc(100% - .1em));
+  background-size: 100% 78%; background-position: 0 60%; background-repeat: no-repeat;
+}
+.entry.top { background: linear-gradient(90deg, color-mix(in srgb, var(--marker) 22%, transparent), transparent 60%); margin: 0 -14px; padding-left: 14px; padding-right: 14px; }
+#results .cat-title { font-size: 1.2rem; border-bottom-width: 1px; margin-top: 12px; }
+.empty { max-width: 640px; margin: 50px 0; }
+.empty h2 { font: 600 1.5rem var(--serif); margin: 0 0 6px; }
+.empty p { color: var(--muted); margin: 0; }
+[hidden] { display: none !important; }
+
+{{PYGMENTS_LIGHT}}
+{{PYGMENTS_DARK}}
+.hl { background: transparent; }
+.hl .err { color: inherit; background: none; border: 0; }
+
+@media (max-width: 900px) {
+  .layout { grid-template-columns: 1fr; }
+  nav.side { position: fixed; z-index: 20; left: 0; top: 0; width: min(320px, 86vw); transform: translateX(-100%); transition: transform .2s ease; background: var(--paper); }
+  nav.side.open { transform: none; box-shadow: 0 0 0 100vmax rgba(0,0,0,.35); }
+  #menuBtn { display: inline-block; }
+  main { padding: 0 18px 80px; }
+  .tested { margin-left: 0; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
+@media print {
+  body { background: #fff; } nav.side, .searchbar, .codebar, .intro { display: none; } .layout { display: block; }
+  details.code > summary { display: none; } details.code pre { max-height: none; } details:not([open]) > pre { display: block; }
+}
+</style>
+</head>
+<body>
+<div class="layout">
+  <nav class="side" id="side" aria-label="Contents">
+    <p class="brand">Kotlin CP notebook</p>
+    <p class="brand-sub">{{N_SNIPPETS}} tested snippets, {{N_TRICKS}} Kotlin tricks</p>
+    <ul>{{NAV}}</ul>
+  </nav>
+  <main>
+    <div class="searchbar">
+      <div class="searchrow">
+        <button class="iconbtn" id="menuBtn" aria-controls="side" aria-expanded="false">Contents</button>
+        <input id="q" class="search" type="search" placeholder="Search: lazy segtree, kth, 2-sat, anti-hash, locale…" autocomplete="off" spellcheck="false" aria-label="Search the notebook">
+        <button class="iconbtn" id="themeBtn" aria-label="Toggle dark mode">Dark</button>
+      </div>
+      <p class="status" id="status">Press <kbd>/</kbd> to search, <kbd>Enter</kbd> to jump to the best match, <kbd>Esc</kbd> to clear.</p>
+    </div>
+    <div class="intro" id="intro">
+      <h1>Everything Kotlin doesn't give you, ready to paste.</h1>
+      <p>A contest template, <strong>{{N_SNIPPETS}} data structures and algorithms</strong> in the spirit of KACTL (and beyond), and the Kotlin/JVM tricks that decide whether a correct solution passes. Every snippet is checked against a brute force and compiles on Kotlin 1.7.20 to 2.2.0.</p>
+      <p>Snippets are namespaced classes and objects, so any combination can be pasted under the template at once. <strong>Copy with dependencies</strong> grabs everything a snippet needs, in order.</p>
+    </div>
+    <div id="results" hidden></div>
+    <div class="empty" id="empty" hidden><h2>No match</h2><p>Try a shorter word or a synonym — tags cover names like “bit”, “pbds”, “rmq”, “mcmf”, “sam”.</p></div>
+    <div id="all">{{SECTIONS}}</div>
+  </main>
+</div>
+<script>
+const DATA = {{DATA}};
+const byId = Object.fromEntries(DATA.map(d => [d.id, d]));
+const q = document.getElementById('q'), statusEl = document.getElementById('status');
+const all = document.getElementById('all'), results = document.getElementById('results');
+const intro = document.getElementById('intro'), empty = document.getElementById('empty');
+const articles = Object.fromEntries([...document.querySelectorAll('article.entry')].map(a => [a.dataset.id, a]));
+const home = Object.fromEntries(Object.entries(articles).map(([id, a]) => [id, { parent: a.parentNode, next: null }]));
+Object.values(articles).forEach(a => { home[a.dataset.id].next = a.nextElementSibling; });
+const order = Object.keys(articles);
+const original = new Map();   // element -> original innerHTML (for highlight removal)
+
+// ---------- theme
+const root = document.documentElement;
+function setTheme(t) { root.dataset.theme = t; document.getElementById('themeBtn').textContent = t === 'dark' ? 'Light' : 'Dark'; try { localStorage.setItem('kcp-theme', t); } catch (e) {} }
+let saved = null; try { saved = localStorage.getItem('kcp-theme'); } catch (e) {}
+setTheme(saved || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
+document.getElementById('themeBtn').onclick = () => setTheme(root.dataset.theme === 'dark' ? 'light' : 'dark');
+
+// ---------- mobile menu
+const side = document.getElementById('side'), menuBtn = document.getElementById('menuBtn');
+menuBtn.onclick = () => { const o = side.classList.toggle('open'); menuBtn.setAttribute('aria-expanded', o); };
+side.addEventListener('click', e => { if (e.target.tagName === 'A') { side.classList.remove('open'); menuBtn.setAttribute('aria-expanded', false); clearSearch(); } });
+
+// ---------- search
+const norm = s => s.toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g, '');
+const index = DATA.map(d => ({
+  id: d.id, name: norm(d.name), tags: norm(d.tags.join(' | ')), tagset: d.tags.map(norm), cat: norm(d.cat), desc: norm(d.desc + ' ' + d.cx),
+  provides: d.provides.map(norm), code: norm(d.code + ' ' + d.usage),
+}));
+function subseq(t, s) { let i = 0; for (const c of s) { if (c === t[i]) i++; if (i === t.length) return true; } return false; }
+function score(ix, tokens) {
+  let total = 0;
+  for (const t of tokens) {
+    let s = 0;
+    if (ix.provides.includes(t)) s += 16;
+    if (ix.name.includes(t)) s += new RegExp('(^|[^a-z0-9])' + t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).test(ix.name) ? 14 : 9;
+    if (ix.tags.includes(t)) s += ix.tagset.includes(t) ? 10 : 6;
+    if (ix.cat.includes(t)) s += 3;
+    if (ix.desc.includes(t)) s += 2;
+    if (!s && t.length >= 3 && subseq(t, ix.name.replace(/[^a-z0-9]/g, ''))) s += 4;
+    if (!s && t.length >= 3 && ix.code.includes(t)) s += 1;
+    if (!s) return 0;
+    total += s;
+  }
+  return total;
+}
+function restore(el) { if (original.has(el)) { el.innerHTML = original.get(el); original.delete(el); } }
+function mark(el, tokens) {
+  if (!original.has(el)) original.set(el, el.innerHTML); else el.innerHTML = original.get(el);
+  const re = new RegExp('(' + tokens.map(t => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') + ')', 'gi');
+  const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+  const nodes = []; while (walker.nextNode()) nodes.push(walker.currentNode);
+  for (const n of nodes) {
+    if (!re.test(n.nodeValue)) continue; re.lastIndex = 0;
+    const frag = document.createDocumentFragment(); let last = 0;
+    n.nodeValue.replace(re, (m, _g, off) => { frag.append(n.nodeValue.slice(last, off)); const mk = document.createElement('mark'); mk.textContent = m; frag.append(mk); last = off + m.length; });
+    frag.append(n.nodeValue.slice(last)); n.replaceWith(frag);
+  }
+}
+function targets(a) { return [...a.querySelectorAll('h3 a, .desc, .tags, .prose > p, .prose li')]; }
+function putBack() {
+  for (const id of order) { const a = articles[id]; a.classList.remove('top'); targets(a).forEach(restore); }
+  for (const id of order.slice().reverse()) { const h = home[id]; h.parent.insertBefore(articles[id], h.next && h.next.parentNode === h.parent ? h.next : null); }
+}
+let current = [];
+function run() {
+  const raw = q.value.trim();
+  putBack();
+  if (!raw) { results.hidden = true; results.innerHTML = ''; all.hidden = false; intro.hidden = false; empty.hidden = true; current = [];
+    statusEl.innerHTML = 'Press <kbd>/</kbd> to search, <kbd>Enter</kbd> to jump to the best match, <kbd>Esc</kbd> to clear.'; return; }
+  const tokens = norm(raw).split(/\s+/).filter(Boolean);
+  const scored = index.map(ix => [ix.id, score(ix, tokens)]).filter(x => x[1] > 0).sort((a, b) => b[1] - a[1]);
+  current = scored.map(x => x[0]);
+  intro.hidden = true; all.hidden = true; results.hidden = false; results.innerHTML = '';
+  empty.hidden = scored.length > 0;
+  const sec = document.createElement('section'); sec.className = 'cat';
+  sec.innerHTML = '<h2 class="cat-title">' + scored.length + (scored.length === 1 ? ' match' : ' matches') + '</h2>';
+  scored.forEach(([id], i) => { const a = articles[id]; sec.append(a); targets(a).forEach(el => mark(el, tokens)); if (i === 0) a.classList.add('top'); });
+  results.append(sec);
+  statusEl.innerHTML = scored.length ? '<kbd>Enter</kbd> opens <strong>' + byId[current[0]].name.replace(/</g, '&lt;') + '</strong>, <kbd>Esc</kbd> clears.' : 'Nothing matched “' + raw.replace(/</g, '&lt;') + '”.';
+}
+function clearSearch() { if (q.value) { q.value = ''; run(); } }
+let timer = 0;
+q.addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(run, 60); });
+q.addEventListener('keydown', e => {
+  if (e.key === 'Escape') { clearSearch(); q.blur(); }
+  if (e.key === 'Enter' && current.length) { const a = articles[current[0]]; const d = a.querySelector('details'); if (d) d.open = true; a.scrollIntoView({ block: 'start' }); q.blur(); }
+});
+document.addEventListener('keydown', e => {
+  if ((e.key === '/' && document.activeElement !== q && !/INPUT|TEXTAREA/.test(document.activeElement.tagName)) || ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k')) { e.preventDefault(); q.focus(); q.select(); }
+});
+
+// ---------- copy (with dependencies, in dependency order)
+function withDeps(id) {
+  const out = [], seen = new Set();
+  (function go(x) { if (seen.has(x)) return; seen.add(x); byId[x].req.forEach(go); out.push(x); })(id);
+  return out;
+}
+function copyText(text) {
+  if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text);
+  const ta = document.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+  document.body.append(ta); ta.select(); document.execCommand('copy'); ta.remove(); return Promise.resolve();
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('button.copy'); if (!b) return;
+  const ids = b.dataset.deps ? withDeps(b.dataset.copy) : [b.dataset.copy];
+  const text = ids.map(id => '// ===== ' + byId[id].name + ' =====\n' + byId[id].code).join('\n');
+  const label = b.textContent;
+  copyText(text).then(() => { b.classList.add('done'); b.textContent = ids.length > 1 ? 'Copied ' + ids.length + ' snippets' : 'Copied'; setTimeout(() => { b.classList.remove('done'); b.textContent = label; }, 1400); });
+});
+
+// ---------- highlight current section in the contents
+const navLinks = Object.fromEntries([...document.querySelectorAll('[data-nav]')].map(a => [a.dataset.nav, a]));
+const io = new IntersectionObserver(es => { es.forEach(en => { if (en.isIntersecting && !all.hidden) { Object.values(navLinks).forEach(l => l.classList.remove('here')); const l = navLinks[en.target.dataset.id]; if (l) l.classList.add('here'); } }); }, { rootMargin: '-90px 0px -70% 0px' });
+Object.values(articles).forEach(a => io.observe(a));
+if (location.hash) { const a = document.getElementById(location.hash.slice(1)); if (a && a.querySelector) { const d = a.querySelector('details'); if (d) d.open = true; } }
+</script>
+</body>
+</html>
